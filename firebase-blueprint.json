@@ -1,0 +1,325 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Authenticated platform user account with role and LGPD consent metadata.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "enum": ["student", "admin"] },
+        "lgpdConsent": { "type": "boolean" },
+        "lgpdConsentAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "lgpdConsent", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator grant record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedAt"]
+    },
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Comprehensive student mobility profile including academic info, career goals, availability, and AI summary.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "course": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "semester": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "city": { "type": "string", "maxLength": 80 },
+        "state": { "type": "string", "maxLength": 40 },
+        "linkedin": { "type": "string", "maxLength": 300 },
+        "github": { "type": "string", "maxLength": 300 },
+        "portfolioUrl": { "type": "string", "maxLength": 300 },
+        "desiredArea": { "type": "string", "maxLength": 100 },
+        "desiredRole": { "type": "string", "maxLength": 120 },
+        "shortTermGoal": { "type": "string", "maxLength": 300 },
+        "mediumTermGoal": { "type": "string", "maxLength": 300 },
+        "longTermGoal": { "type": "string", "maxLength": 300 },
+        "freeTextGoal": { "type": "string", "maxLength": 1000 },
+        "interests": { "type": "array", "description": "Up to 10 career interest keys" },
+        "weeklyHours": { "type": "number" },
+        "workAvailability": { "type": "string", "maxLength": 80 },
+        "preferredModality": { "type": "string", "enum": ["Presencial", "Híbrido", "Remoto", "Indiferente"] },
+        "aiSummary": { "type": "string", "maxLength": 2500 },
+        "aiSummaryMode": { "type": "string", "enum": ["ai", "demo", "none"] },
+        "isDemoData": { "type": "boolean" },
+        "profileCompleteness": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "email", "course", "semester", "weeklyHours", "preferredModality", "createdAt", "updatedAt"]
+    },
+    "StudentSkill": {
+      "title": "StudentSkill",
+      "description": "Competency registered by the student with clear distinction between self-declared and evidenced levels.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "category": { "type": "string", "maxLength": 60 },
+        "selfDeclaredLevel": { "type": "string", "enum": ["Iniciante", "Intermediário", "Avançado"] },
+        "evidenceStatus": { "type": "string", "enum": ["Autodeclarada", "Associada a evidência", "Validada"] },
+        "wantsToDevelop": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "name", "category", "selfDeclaredLevel", "evidenceStatus", "wantsToDevelop", "createdAt", "updatedAt"]
+    },
+    "Experience": {
+      "title": "Experience",
+      "description": "Academic, professional, volunteer, or project experience recorded by the student.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "organization": { "type": "string", "maxLength": 120 },
+        "type": { "type": "string", "maxLength": 60 },
+        "period": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "current": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "type", "period", "createdAt"]
+    },
+    "Opportunity": {
+      "title": "Opportunity",
+      "description": "Career, academic, or innovation opportunity managed by administrators.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 3000 },
+        "organization": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "type": { "type": "string", "maxLength": 60 },
+        "area": { "type": "string", "maxLength": 80 },
+        "location": { "type": "string", "maxLength": 120 },
+        "modality": { "type": "string", "enum": ["Presencial", "Híbrido", "Remoto"] },
+        "externalLink": { "type": "string", "maxLength": 400 },
+        "publishedAt": { "type": "string", "maxLength": 40 },
+        "closingDate": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["Ativa", "Encerrada", "Em revisão", "Arquivada"] },
+        "compensation": { "type": "string", "maxLength": 120 },
+        "hasCompensation": { "type": "boolean" },
+        "requirements": { "type": "array" },
+        "requiredSkills": { "type": "array" },
+        "experienceLevel": { "type": "string", "maxLength": 60 },
+        "relatedCourses": { "type": "array" },
+        "additionalInfo": { "type": "string", "maxLength": 1000 },
+        "isDemoData": { "type": "boolean" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "description", "organization", "type", "area", "modality", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "MobilityPlan": {
+      "title": "MobilityPlan",
+      "description": "Personalized 30-day action plan generated for a student's goal, skill, or target opportunity.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "targetType": { "type": "string", "enum": ["goal", "opportunity", "skill", "project"] },
+        "targetOpportunityId": { "type": "string", "maxLength": 128 },
+        "objective": { "type": "string", "maxLength": 500 },
+        "diagnosis": { "type": "string", "maxLength": 1200 },
+        "prioritySkills": { "type": "array" },
+        "durationDays": { "type": "number" },
+        "resources": { "type": "array" },
+        "deliverables": { "type": "array" },
+        "progressMetrics": { "type": "array" },
+        "status": { "type": "string", "enum": ["active", "completed", "paused"] },
+        "difficultyNotes": { "type": "string", "maxLength": 1000 },
+        "generationMode": { "type": "string", "enum": ["ai", "demo", "manual"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "targetType", "objective", "diagnosis", "status", "createdAt", "updatedAt"]
+    },
+    "MobilityPlanTask": {
+      "title": "MobilityPlanTask",
+      "description": "Actionable task inside a student's mobility plan.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "planId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "weekLabel": { "type": "string", "maxLength": 40 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "description": { "type": "string", "maxLength": 800 },
+        "deliverable": { "type": "string", "maxLength": 300 },
+        "dueDate": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["Não iniciada", "Em andamento", "Concluída", "Cancelada"] },
+        "evidenceNote": { "type": "string", "maxLength": 600 },
+        "difficultyNote": { "type": "string", "maxLength": 600 },
+        "orderIndex": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "planId", "weekLabel", "title", "status", "orderIndex", "createdAt", "updatedAt"]
+    },
+    "EvidenceItem": {
+      "title": "EvidenceItem",
+      "description": "Demonstrable evidence item in the student's Talent Builder portfolio.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 1500 },
+        "category": { "type": "string", "maxLength": 60 },
+        "relatedSkills": { "type": "array" },
+        "date": { "type": "string", "maxLength": 40 },
+        "link": { "type": "string", "maxLength": 400 },
+        "attachmentName": { "type": "string", "maxLength": 160 },
+        "associatedProject": { "type": "string", "maxLength": 160 },
+        "associatedOpportunityId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "description", "category", "date", "createdAt", "updatedAt"]
+    },
+    "SavedOpportunity": {
+      "title": "SavedOpportunity",
+      "description": "Bookmark linking a student to an opportunity.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "opportunityId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "savedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "opportunityId", "savedAt"]
+    },
+    "ApplicationRecord": {
+      "title": "ApplicationRecord",
+      "description": "Manually logged student application and status tracking.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "opportunityId": { "type": "string", "maxLength": 128 },
+        "opportunityTitle": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "organization": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "appliedDate": { "type": "string", "maxLength": 40 },
+        "link": { "type": "string", "maxLength": 400 },
+        "status": {
+          "type": "string",
+          "enum": ["Identificada", "Preparando candidatura", "Candidatado", "Entrevista", "Aprovado", "Não selecionado", "Desistência", "Outro"]
+        },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "nextStep": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "opportunityTitle", "organization", "appliedDate", "status", "createdAt", "updatedAt"]
+    },
+    "InterviewSimulation": {
+      "title": "InterviewSimulation",
+      "description": "Formative interview practice session and feedback for a student.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "opportunityId": { "type": "string", "maxLength": 128 },
+        "opportunityTitle": { "type": "string", "maxLength": 160 },
+        "roleTitle": { "type": "string", "maxLength": 140 },
+        "questionsAndAnswers": { "type": "array" },
+        "feedbackSummary": { "type": "string", "maxLength": 2000 },
+        "clarityFeedback": { "type": "string", "maxLength": 600 },
+        "structureFeedback": { "type": "string", "maxLength": 600 },
+        "relevanceFeedback": { "type": "string", "maxLength": 600 },
+        "argumentationFeedback": { "type": "string", "maxLength": 600 },
+        "improvementTips": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "opportunityTitle", "feedbackSummary", "createdAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Immutable activity and administrative audit record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorRole": { "type": "string", "enum": ["student", "admin"] },
+        "action": { "type": "string", "maxLength": 80 },
+        "targetType": { "type": "string", "maxLength": 60 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorId", "actorRole", "action", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "User account records isolated to owner and admin."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted administrator grants."
+    },
+    "/studentProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "Student mobility profile root document."
+    },
+    "/studentProfiles/{userId}/skills/{skillId}": {
+      "schema": { "$ref": "#/entities/StudentSkill" },
+      "description": "Competencies registered by the student."
+    },
+    "/studentProfiles/{userId}/experiences/{expId}": {
+      "schema": { "$ref": "#/entities/Experience" },
+      "description": "Student experiences and projects."
+    },
+    "/studentProfiles/{userId}/mobilityPlans/{planId}": {
+      "schema": { "$ref": "#/entities/MobilityPlan" },
+      "description": "Personalized mobility action plans."
+    },
+    "/studentProfiles/{userId}/mobilityPlans/{planId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/MobilityPlanTask" },
+      "description": "Tasks within a student's mobility plan."
+    },
+    "/studentProfiles/{userId}/evidences/{evidenceId}": {
+      "schema": { "$ref": "#/entities/EvidenceItem" },
+      "description": "Student evidence portfolio items."
+    },
+    "/studentProfiles/{userId}/savedOpportunities/{oppId}": {
+      "schema": { "$ref": "#/entities/SavedOpportunity" },
+      "description": "Saved opportunities bookmarked by the student."
+    },
+    "/studentProfiles/{userId}/applications/{appId}": {
+      "schema": { "$ref": "#/entities/ApplicationRecord" },
+      "description": "Manually logged student applications."
+    },
+    "/studentProfiles/{userId}/interviews/{interviewId}": {
+      "schema": { "$ref": "#/entities/InterviewSimulation" },
+      "description": "Formative interview practice records."
+    },
+    "/opportunities/{oppId}": {
+      "schema": { "$ref": "#/entities/Opportunity" },
+      "description": "Opportunity catalog managed by administrators."
+    },
+    "/activityLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Immutable activity and admin audit log."
+    }
+  }
+}

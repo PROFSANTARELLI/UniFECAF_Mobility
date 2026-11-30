@@ -1,0 +1,6 @@
+{
+  "name": "UniFECAF Mobility Engine",
+  "description": "Plataforma inteligente de mobilidade acadêmica e profissional da UniFECAF que conecta potencial, competências, oportunidades reais e planos personalizados de ação.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
